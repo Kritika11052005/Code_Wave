@@ -18,7 +18,7 @@
 
 ## 🚀 Features
 
-- 🌐 Multi-language support (via Piston API)
+- 🌐 Multi-language support (via Judge0 CE API)
 - 📝 Monaco-powered code editor
 - 💾 Auto-save per language with `localStorage`
 - 🎨 Custom themes & font size control
@@ -37,7 +37,7 @@
 | **Monaco Editor** | VS Code-like code editor for the browser         | [Monaco Editor Docs](https://microsoft.github.io/monaco-editor/) |
 | **Zustand**       | Lightweight and scalable state management        | [Zustand Docs](https://docs.pmnd.rs/zustand/getting-started/introduction) |
 | **Tailwind CSS**  | Utility-first CSS framework                      | [Tailwind CSS Docs](https://tailwindcss.com/docs) |
-| **Piston API**    | Compile and run code in multiple languages       | [Piston API Docs](https://github.com/engineer-man/piston) |
+| **Judge0 CE API** | Compile and run code in multiple languages       | [Judge0 CE API Docs](https://ce.judge0.com/) |
 | **localStorage**  | Store code and settings in the browser           | [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage) |
 | **Vercel**        | Hosting and deployment for frontend apps         | [Vercel Docs](https://vercel.com/docs) |
 
@@ -46,7 +46,7 @@
 ## ⚙️ Configuration
 
 - **Languages**: Defined in `app/_constants.ts`
-- **Piston API**: Endpoint configured in `lib/runCode.ts`
+- **Judge0 API**: Endpoint configured in `store/useCodeEditorStore.ts`
 - **Themes & Font Size**: Managed via Zustand and `localStorage`
 - **Code Persistence**: Per-language code is auto-saved locally
 

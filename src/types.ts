@@ -19,23 +19,18 @@ export interface Language {
     logoPath: string;           // Path to the logo image for the language
     monacoLanguage: string;     // Language name used by Monaco (e.g., "python")
     defaultCode: string;        // Initial code that appears in editor
-    pistonRuntime: LanguageRuntime; // Runtime info used for execution with Piston API
+    judge0LanguageId: number; // Language ID used for execution with Judge0 API
 }
 
-// Interface for runtime details of a language for execution
-export interface LanguageRuntime {
-    language: string;   // Language name (e.g., "python")
-    version: string;    // Version string (e.g., "3.11.0")
-}
-
-// Interface for the response after code is executed using Piston API
+// Interface for the response after code is executed using Judge0 API
 export interface ExecuteCodeResponse {
-    compile?: {               // Optional compile result
-        output: string;       // Output from compilation
-    };
-    run?: {                   // Optional run result
-        output: string;       // Standard output from execution
-        stderr: string;       // Error output (if any)
+    stdout: string | null;
+    stderr: string | null;
+    compile_output: string | null;
+    message: string | null;
+    status?: {
+        id: number;
+        description: string;
     };
 }
 

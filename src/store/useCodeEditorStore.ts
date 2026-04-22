@@ -106,25 +106,27 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
       set({ isRunning: true, error: null, output: "" });
 
       try {
-        // Get runtime (language name + version) for current language
-        const runtime = LANGUAGE_CONFIG[language].pistonRuntime;
+        // Get language ID for current language
+        const languageId = LANGUAGE_CONFIG[language].judge0LanguageId;
 
-        // Send code to Piston API to execute remotely
-        const response = await fetch("https://emkc.org/api/v2/piston/execute", {
+        // Send code to Judge0 API to execute remotely
+        const response = await fetch("https://ce.judge0.com/submissions?base64_encoded=false&wait=true", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json"
+          },
           body: JSON.stringify({
-            language: runtime.language,
-            version: runtime.version,
-            files: [{ content: code }],
+            source_code: code,
+            language_id: languageId,
+            stdin: "",
           }),
         });
 
         // Convert API response into JSON
         const data = await response.json();
 
-        // Handle error from Piston like { message: "error text" }
-        if (data.message) {
+        // Handle error from RapidAPI / Judge0 like { message: "error text" }
+        if (data.message && !data.status) {
           set({
             error: data.message,
             executionResult: { code, output: "", error: data.message },
@@ -132,19 +134,9 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
           return;
         }
 
-        // If there’s a compile error (for compiled languages like C++)
-        if (data.compile && data.compile.code !== 0) {
-          const error = data.compile.stderr || data.compile.output;
-          set({
-            error,
-            executionResult: { code, output: "", error },
-          });
-          return;
-        }
-
-        // If there’s a runtime error (code ran but crashed)
-        if (data.run && data.run.code !== 0) {
-          const error = data.run.stderr || data.run.output;
+        // If there’s a compile/runtime error
+        if (data.status && data.status.id !== 3) {
+          const error = data.compile_output || data.stderr || data.status.description || "Execution Error";
           set({
             error,
             executionResult: { code, output: "", error },
@@ -153,7 +145,7 @@ export const useCodeEditorStore = create<CodeEditorState>((set, get) => {
         }
 
         // If no error, take final output (remove extra newlines)
-        const output = data.run.output?.trim() || "";
+        const output = data.stdout ? data.stdout.trim() : "";
 
         // Save successful result
         set({
